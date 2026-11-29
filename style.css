@@ -1,137 +1,392 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
 
 :root {
-    --brand-primary: #0284c7;      /* Biru Utama (Mode Terang) */
-    --brand-secondary: #0369a1;
-    --hero-gradient: linear-gradient(135deg, #0f172a 0%, #0c4a6e 100%);
-    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    --aurora-purple: #8b5cf6;
+    --aurora-cyan: #06b6d4;
+    --aurora-gradient: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+    --bg-main: #f8fafc;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --border-glass: rgba(139, 92, 246, 0.2);
+    --grid-line: rgba(139, 92, 246, 0.06);
+    --card-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-bs-theme="dark"] {
-    --brand-primary: #38bdf8;      /* Biru Cerah (Mode Gelap) */
-    --hero-gradient: linear-gradient(135deg, #020617 0%, #082f49 100%);
-    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    --aurora-purple: #a78bfa;
+    --aurora-cyan: #22d3ee;
+    --aurora-gradient: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+    --bg-main: #070913;
+    --bg-card: rgba(15, 23, 42, 0.62);
+    --border-glass: rgba(167, 139, 250, 0.18);
+    --grid-line: rgba(139, 92, 246, 0.07);
+    --card-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65);
 }
 
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding-top: 72px;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 12% 15%, rgba(139, 92, 246, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 80%, rgba(6, 182, 212, 0.14), transparent 38%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+    background-attachment: fixed;
+    padding-top: 84px;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
 }
 
-/* Navbar Kustom */
+/* Transisi Masuk & Keluar Halaman */
+main {
+    animation: pageEnter 0.65s var(--ease-spring) forwards;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.page-exit main {
+    opacity: 0;
+    transform: translateY(-12px);
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Navbar Glassmorphism */
 .navbar-custom {
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-glass);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .navbar-brand span {
-    color: var(--brand-primary);
+    background: var(--aurora-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.nav-link.active {
-    color: var(--brand-primary) !important;
+.nav-link {
+    font-weight: 500;
+    position: relative;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--aurora-cyan) !important;
     font-weight: 600;
-    border-bottom: 2px solid var(--brand-primary);
 }
 
-/* Hero Section */
-.hero-section {
-    background: var(--hero-gradient);
-    color: #ffffff;
-    border-radius: 1.5rem;
-    padding: 4rem 2.5rem;
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0;
+    height: 2px;
+    background: var(--aurora-gradient);
+    border-radius: 99px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s var(--ease-spring);
 }
 
-.profile-avatar {
-    width: 180px;
-    height: 180px;
-    object-fit: cover;
-    object-position: center 25%;
-    border: 4px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
 }
 
-/* Tombol & Teks Utama */
-.btn-brand {
-    background-color: var(--brand-primary);
+/* Teks & Tombol Gradasi Aurora + Shimmer */
+.text-aurora {
+    background: var(--aurora-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-aurora {
+    position: relative;
+    overflow: hidden;
+    background: var(--aurora-gradient);
     color: #ffffff;
     border: none;
-    padding: 0.65rem 1.4rem;
-    border-radius: 0.6rem;
+    padding: 0.65rem 1.45rem;
+    border-radius: 0.75rem;
     font-weight: 600;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 8px 20px -4px rgba(139, 92, 246, 0.45);
+    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
 }
 
-.btn-brand:hover {
-    background-color: var(--brand-primary);
+.btn-aurora::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+}
+
+.btn-aurora:hover::after {
+    left: 140%;
+}
+
+.btn-aurora:hover {
     color: #ffffff;
-    opacity: 0.9;
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 12px 28px -4px rgba(6, 182, 212, 0.6);
+}
+
+.btn-glass {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px);
+    padding: 0.65rem 1.45rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: border-color 0.25s ease, transform 0.3s var(--ease-spring), background-color 0.25s ease;
+}
+
+.btn-glass:hover {
+    border-color: var(--aurora-cyan);
     transform: translateY(-2px);
 }
 
-.text-brand {
-    color: var(--brand-primary) !important;
-}
-
-/* Kartu & Hover Effect */
-.custom-card {
-    border: 1px solid rgba(128, 128, 128, 0.15);
-    border-radius: 1rem;
+/* Kartu Bento, Glassmorphism & Cursor Spotlight */
+.bento-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 1.35rem;
     box-shadow: var(--card-shadow);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transform-style: preserve-3d;
+    transition: transform 0.45s var(--ease-spring), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.custom-card:hover {
-    transform: translateY(-5px);
+.bento-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(34, 211, 238, 0.14),
+        rgba(139, 92, 246, 0.06) 40%,
+        transparent 75%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
 }
 
-/* Ikon Sosial Media */
-.social-link {
-    transition: color 0.2s ease, transform 0.2s ease;
+.bento-card:hover::before {
+    opacity: 1;
+}
+
+.bento-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.bento-card:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow: 0 22px 48px -12px rgba(139, 92, 246, 0.28);
+}
+
+/* Bingkai Foto Profil Neon + Floating */
+.avatar-ring {
     display: inline-block;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--aurora-gradient);
+    box-shadow: 0 0 32px rgba(139, 92, 246, 0.45);
+    animation: floatAvatar 4.5s ease-in-out infinite;
 }
 
-.social-link:hover {
-    color: var(--brand-primary) !important;
-    transform: translateY(-3px);
+@keyframes floatAvatar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+}
+
+.profile-avatar {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+    display: block;
+    background-color: #0f172a;
+}
+
+/* Status Pulse Dot Gen Z */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(6, 182, 212, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulse-green 1.8s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Kursor Animasi Ketik */
+.typing-cursor {
+    display: inline-block;
+    color: var(--aurora-cyan);
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Tech Tag Chips */
+.tech-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    color: var(--aurora-purple);
+    display: inline-block;
+    transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, color 0.25s ease;
+}
+
+.tech-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--aurora-cyan);
+    color: var(--aurora-cyan);
+}
+
+/* Progress Bar Animasi */
+.progress-bar {
+    transition: width 1.15s var(--ease-spring);
+}
+
+/* Transisi Kartu Filter Proyek */
+.project-item {
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-spring);
 }
 
 /* Timeline CV */
 .timeline-item {
-    border-left: 3px solid var(--brand-primary);
+    border-left: 2px solid var(--aurora-purple);
     padding-left: 1.5rem;
     position: relative;
-    padding-bottom: 1.5rem;
+    padding-bottom: 1.6rem;
 }
 
 .timeline-item::before {
     content: "";
-    width: 14px;
-    height: 14px;
-    background-color: var(--brand-primary);
+    width: 12px;
+    height: 12px;
+    background: var(--aurora-gradient);
     border-radius: 50%;
     position: absolute;
-    left: -8.5px;
-    top: 4px;
+    left: -7px;
+    top: 5px;
+    box-shadow: 0 0 12px var(--aurora-cyan);
+}
+
+/* Ikon Sosial Media */
+.social-btn {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.85rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    transition: all 0.3s var(--ease-spring);
+}
+
+.social-btn:hover {
+    border-color: var(--aurora-cyan);
+    color: var(--aurora-cyan) !important;
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 8px 20px -4px rgba(6, 182, 212, 0.4);
+}
+
+/* Animasi Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Footer */
 footer {
-    border-top: 1px solid rgba(128, 128, 128, 0.15);
+    border-top: 1px solid var(--border-glass);
     margin-top: 5rem;
 }
 
 /* Pengaturan Cetak PDF Halaman CV */
 @media print {
     body {
+        background: #ffffff !important;
+        color: #000000 !important;
         padding-top: 0;
+    }
+    main {
+        animation: none !important;
     }
     .navbar, footer, .no-print {
         display: none !important;
     }
-    .custom-card {
+    .bento-card {
+        background: #ffffff !important;
         box-shadow: none !important;
         border: 1px solid #cccccc !important;
+        transform: none !important;
+    }
+    .text-aurora {
+        -webkit-text-fill-color: #0f172a !important;
     }
 }

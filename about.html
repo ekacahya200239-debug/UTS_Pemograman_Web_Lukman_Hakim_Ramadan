@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="light">
+<html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tentang & CV | Lukman Hakim Ramadan</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='28' fill='white'%3ELH%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='28' fill='white'%3ELH%3C/text%3E%3C/svg%3E">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top navbar-custom">
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Porto<span>Dev.</span></a>
+            <a class="navbar-brand fw-bold fs-4" href="index.html">Lukman<span>.dev</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -25,7 +25,7 @@
                     <li class="nav-item"><a class="nav-link" href="contact.html">Kontak</a></li>
                     <li class="nav-item ms-lg-2">
                         <button id="themeToggle" class="btn btn-outline-secondary btn-sm rounded-circle" title="Ubah Tema">
-                            <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
+                            <i id="themeIcon" class="bi bi-sun-fill text-warning"></i>
                         </button>
                     </li>
                 </ul>
@@ -33,22 +33,22 @@
         </div>
     </nav>
 
-    <main class="container my-5">
+    <main class="container my-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
             <div>
-                <h2 class="fw-bold mb-1">Curriculum <span class="text-brand">Vitae</span></h2>
-                <p class="text-body-secondary small mb-0">Ringkasan profil akademik, keahlian teknis, dan riwayat pendidikan.</p>
+                <span class="font-mono text-info small">// CURRICULUM_VITAE</span>
+                <h2 class="fw-bold mb-0">Tentang Saya & <span class="text-aurora">Rekam Jejak</span></h2>
             </div>
-            <button onclick="window.print()" class="btn btn-brand btn-sm no-print">
+            <button onclick="window.print()" class="btn btn-aurora btn-sm no-print">
                 <i class="bi bi-printer-fill me-2"></i>Cetak / Simpan PDF
             </button>
         </div>
 
-        <div class="row g-5">
+        <div class="row g-4">
             <!-- Kolom Kiri: Biodata & Progress Skill -->
             <div class="col-lg-5">
-                <div class="card custom-card p-4 mb-4">
-                    <h4 class="fw-bold mb-3">Profil <span class="text-brand">Singkat</span></h4>
+                <div class="bento-card p-4 mb-4">
+                    <h4 class="fw-bold mb-3">Profil <span class="text-aurora">Singkat</span></h4>
                     <p class="text-body-secondary small">
                         Saya adalah mahasiswa aktif program studi Teknik Informatika yang memiliki ketertarikan tinggi pada rekayasa perangkat lunak, analisis sistem, dan pengembangan web modern.
                     </p>
@@ -60,82 +60,82 @@
                     </ul>
                 </div>
 
-                <div class="card custom-card p-4">
-                    <h4 class="fw-bold mb-3">Tingkat <span class="text-brand">Keahlian</span></h4>
+                <div class="bento-card p-4">
+                    <h4 class="fw-bold mb-3">Tingkat <span class="text-aurora">Keahlian</span></h4>
                     
                     <div class="mb-3">
-                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                        <div class="d-flex justify-content-between small font-mono mb-1">
                             <span>HTML5, CSS3 & Bootstrap 5</span><span>90%</span>
                         </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar bg-success" style="width: 90%"></div>
+                        <div class="progress bg-secondary-subtle" style="height: 8px;">
+                            <div class="progress-bar" style="width: 90%; background: var(--aurora-gradient);"></div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                        <div class="d-flex justify-content-between small font-mono mb-1">
                             <span>JavaScript (DOM & ES6)</span><span>75%</span>
                         </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar bg-info" style="width: 75%"></div>
+                        <div class="progress bg-secondary-subtle" style="height: 8px;">
+                            <div class="progress-bar" style="width: 75%; background: var(--aurora-gradient);"></div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                        <div class="d-flex justify-content-between small font-mono mb-1">
                             <span>Java & C# (OOP)</span><span>80%</span>
                         </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar bg-primary" style="width: 80%"></div>
+                        <div class="progress bg-secondary-subtle" style="height: 8px;">
+                            <div class="progress-bar" style="width: 80%; background: var(--aurora-gradient);"></div>
                         </div>
                     </div>
 
                     <div>
-                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                        <div class="d-flex justify-content-between small font-mono mb-1">
                             <span>MySQL / MariaDB</span><span>85%</span>
                         </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar bg-warning" style="width: 85%"></div>
+                        <div class="progress bg-secondary-subtle" style="height: 8px;">
+                            <div class="progress-bar" style="width: 85%; background: var(--aurora-gradient);"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Kolom Kanan: Pendidikan & Pengalaman (Curriculum Vitae) -->
+            <!-- Kolom Kanan: Pendidikan & Pengalaman -->
             <div class="col-lg-7">
-                <div class="card custom-card p-4 mb-4">
-                    <h4 class="fw-bold mb-4"><i class="bi bi-mortarboard-fill text-brand me-2"></i>Riwayat Pendidikan</h4>
+                <div class="bento-card p-4 mb-4">
+                    <h4 class="fw-bold mb-4"><i class="bi bi-mortarboard-fill text-info me-2"></i>Riwayat Pendidikan</h4>
                     <div class="timeline-item">
-                        <span class="badge bg-secondary mb-1">2024 - Sekarang</span>
+                        <span class="tech-chip mb-2">2024 - Sekarang</span>
                         <h6 class="fw-bold mb-1">S1 Teknik Informatika</h6>
                         <p class="text-body-secondary small mb-0">Universitas Nurtanio Bandung — Mempelajari Algoritma, Struktur Data, Basis Data, dan Rekayasa Perangkat Lunak.</p>
                     </div>
                     <div class="timeline-item">
-                        <span class="badge bg-secondary mb-1">2017 - 2020</span>
+                        <span class="tech-chip mb-2">2017 - 2020</span>
                         <h6 class="fw-bold mb-1">SMK Yapis Timika Papua</h6>
                         <p class="text-body-secondary small mb-0">Menyelesaikan pendidikan menengah kejuruan serta aktif dalam kegiatan komputer dan organisasi siswa.</p>
                     </div>
                     <div class="timeline-item">
-                        <span class="badge bg-secondary mb-1">2014 - 2017</span>
+                        <span class="tech-chip mb-2">2014 - 2017</span>
                         <h6 class="fw-bold mb-1">SMP Negeri 2 Mimika</h6>
                         <p class="text-body-secondary small mb-0">Menyelesaikan pendidikan menengah pertama di Kabupaten Mimika, Papua.</p>
                     </div>
                     <div class="timeline-item pb-0">
-                        <span class="badge bg-secondary mb-1">2008 - 2014</span>
+                        <span class="tech-chip mb-2">2008 - 2014</span>
                         <h6 class="fw-bold mb-1">SD Negeri 3 Mimika</h6>
                         <p class="text-body-secondary small mb-0">Menyelesaikan pendidikan dasar di Kabupaten Mimika, Papua.</p>
                     </div>
                 </div>
 
-                <div class="card custom-card p-4">
-                    <h4 class="fw-bold mb-4"><i class="bi bi-briefcase-fill text-brand me-2"></i>Pengalaman & Proyek Akademik</h4>
+                <div class="bento-card p-4">
+                    <h4 class="fw-bold mb-4"><i class="bi bi-briefcase-fill text-info me-2"></i>Pengalaman & Proyek Akademik</h4>
                     <div class="timeline-item">
-                        <span class="badge bg-secondary mb-1">2026</span>
+                        <span class="tech-chip mb-2">2026</span>
                         <h6 class="fw-bold mb-1">Perancang Dokumen SRS Sistem Booking Lapangan</h6>
                         <p class="text-body-secondary small mb-0">Menyusun spesifikasi kebutuhan perangkat lunak lengkap dengan diagram alur dan aturan pembatalan otomatis.</p>
                     </div>
                     <div class="timeline-item pb-0">
-                        <span class="badge bg-secondary mb-1">2025</span>
+                        <span class="tech-chip mb-2">2025</span>
                         <h6 class="fw-bold mb-1">Pengembang Aplikasi Desktop & Basis Data</h6>
                         <p class="text-body-secondary small mb-0">Membangun aplikasi CRUD berbasis C# Windows Forms dan Java yang terhubung dengan database MariaDB.</p>
                     </div>
@@ -146,7 +146,7 @@
 
     <footer class="py-4 text-center text-body-secondary">
         <div class="container">
-            <p class="mb-0 small">&copy; 2026 Lukman Hakim Ramadan. Dibuat dengan Bootstrap 5 & Custom JS.</p>
+            <p class="mb-0 small font-mono">&copy; 2026 Lukman Hakim Ramadan &bull; Built with Bootstrap 5 & Custom JS</p>
         </div>
     </footer>
 

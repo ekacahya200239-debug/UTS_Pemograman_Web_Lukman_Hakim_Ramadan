@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="light">
+<html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portofolio | Lukman Hakim Ramadan</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='28' fill='white'%3ELH%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='28' fill='white'%3ELH%3C/text%3E%3C/svg%3E">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top navbar-custom">
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Porto<span>Dev.</span></a>
+            <a class="navbar-brand fw-bold fs-4" href="index.html">Lukman<span>.dev</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -25,7 +25,7 @@
                     <li class="nav-item"><a class="nav-link" href="contact.html">Kontak</a></li>
                     <li class="nav-item ms-lg-2">
                         <button id="themeToggle" class="btn btn-outline-secondary btn-sm rounded-circle" title="Ubah Tema">
-                            <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
+                            <i id="themeIcon" class="bi bi-sun-fill text-warning"></i>
                         </button>
                     </li>
                 </ul>
@@ -33,79 +33,83 @@
         </div>
     </nav>
 
-    <main class="container my-5">
+    <main class="container my-4">
         <div class="text-center mb-4">
-            <h2 class="fw-bold">Galeri <span class="text-brand">Portofolio</span></h2>
-            <p class="text-body-secondary">Gunakan tombol filter di bawah untuk menyaring proyek berdasarkan kategori.</p>
+            <span class="font-mono text-info small">// SELECTED_WORKS</span>
+            <h2 class="fw-bold">Galeri <span class="text-aurora">Portofolio</span></h2>
+            <p class="text-body-secondary">Pilih kategori di bawah untuk menyaring daftar proyek secara instan.</p>
         </div>
 
         <!-- Tombol Filter Kategori -->
         <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
-            <button class="btn btn-brand active filter-btn" data-filter="all">Semua Proyek</button>
-            <button class="btn btn-outline-secondary filter-btn" data-filter="web">Web Development</button>
-            <button class="btn btn-outline-secondary filter-btn" data-filter="desktop">Aplikasi Desktop</button>
-            <button class="btn btn-outline-secondary filter-btn" data-filter="analisis">Analisis Sistem</button>
+            <button class="btn btn-aurora active filter-btn" data-filter="all">Semua Proyek</button>
+            <button class="btn btn-glass filter-btn" data-filter="web">Web Development</button>
+            <button class="btn btn-glass filter-btn" data-filter="desktop">Aplikasi Desktop</button>
+            <button class="btn btn-glass filter-btn" data-filter="analisis">Analisis Sistem</button>
         </div>
 
         <!-- Daftar Kartu Proyek -->
         <div class="row g-4">
             <!-- Proyek 1 -->
             <div class="col-md-6 col-lg-4 project-item" data-category="web">
-                <div class="card custom-card h-100">
-                    <div class="card-body d-flex flex-column p-4">
-                        <span class="badge bg-success-subtle text-success align-self-start mb-2">Web Development</span>
-                        <h5 class="fw-bold">Website Portofolio & CV Statis</h5>
-                        <p class="text-body-secondary small flex-grow-1">Website multi-halaman responsif dengan fitur Dark Mode, cetak PDF CV, filter proyek, dan validasi form.</p>
-                        <button class="btn btn-sm btn-brand mt-3 btn-detail-proyek"
-                            data-bs-toggle="modal" data-bs-target="#projectModal"
-                            data-title="Website Portofolio & CV Statis"
-                            data-category-label="Web Development"
-                            data-tech="HTML5, CSS3, Bootstrap 5, JavaScript ES6"
-                            data-desc="Dibangun dari nol untuk memenuhi standar pengembangan web modern tanpa bergantung pada template statis. Dilengkapi penyimpanan tema otomatis di browser."
-                            data-link="index.html">
-                            Detail Proyek
-                        </button>
+                <div class="bento-card h-100 p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="tech-chip">Web Development</span>
+                        <i class="bi bi-globe2 fs-4 text-info"></i>
                     </div>
+                    <h5 class="fw-bold">Website Portofolio & CV</h5>
+                    <p class="text-body-secondary small flex-grow-1">Website multi-halaman bergaya Aurora Dark dengan fitur Glassmorphism, typing effect, cetak PDF CV, dan filter proyek.</p>
+                    <button class="btn btn-sm btn-aurora mt-3 btn-detail-proyek"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Website Portofolio & CV"
+                        data-category-label="Web Development"
+                        data-tech="HTML5, CSS3 Glassmorphism, Bootstrap 5, JavaScript ES6"
+                        data-desc="Dibangun dari nol dengan desain Bento Grid futuristik, animasi ketik dinamis, penyimpanan tema otomatis di browser, dan tampilan cetak PDF khusus CV."
+                        data-link="index.html">
+                        <i class="bi bi-eye me-1"></i>Detail Proyek
+                    </button>
                 </div>
             </div>
 
             <!-- Proyek 2 -->
             <div class="col-md-6 col-lg-4 project-item" data-category="analisis">
-                <div class="card custom-card h-100">
-                    <div class="card-body d-flex flex-column p-4">
-                        <span class="badge bg-warning-subtle text-warning align-self-start mb-2">Analisis Sistem</span>
-                        <h5 class="fw-bold">Sistem Booking Lapangan Futsal</h5>
-                        <p class="text-body-secondary small flex-grow-1">Perancangan Software Requirements Specification (SRS) dengan fitur booking offline & auto-cancel.</p>
-                        <button class="btn btn-sm btn-brand mt-3 btn-detail-proyek"
-                            data-bs-toggle="modal" data-bs-target="#projectModal"
-                            data-title="Sistem Booking Lapangan Futsal"
-                            data-category-label="Analisis & Perancangan Sistem"
-                            data-tech="SRS IEEE 830, Use Case Diagram, ERD"
-                            data-desc="Dokumen perancangan sistem pemesanan lapangan futsal yang mencakup manajemen hak akses pemilik, pencatatan jadwal offline oleh pengelola, serta pembatalan otomatis jika melewati batas waktu pembayaran."
-                            data-link="">
-                            Detail Proyek
-                        </button>
+                <div class="bento-card h-100 p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="tech-chip">Analisis Sistem</span>
+                        <i class="bi bi-diagram-3 fs-4 text-info"></i>
                     </div>
+                    <h5 class="fw-bold">Sistem Booking Lapangan Futsal</h5>
+                    <p class="text-body-secondary small flex-grow-1">Perancangan Software Requirements Specification (SRS) dengan fitur booking offline & aturan auto-cancel.</p>
+                    <button class="btn btn-sm btn-aurora mt-3 btn-detail-proyek"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Sistem Booking Lapangan Futsal"
+                        data-category-label="Analisis & Perancangan Sistem"
+                        data-tech="SRS IEEE 830, Use Case Diagram, ERD"
+                        data-desc="Dokumen perancangan sistem pemesanan lapangan futsal yang mencakup manajemen hak akses pemilik, pencatatan jadwal offline oleh pengelola, serta pembatalan otomatis jika melewati batas waktu pembayaran."
+                        data-link="">
+                        <i class="bi bi-eye me-1"></i>Detail Proyek
+                    </button>
                 </div>
             </div>
 
             <!-- Proyek 3 -->
             <div class="col-md-6 col-lg-4 project-item" data-category="desktop">
-                <div class="card custom-card h-100">
-                    <div class="card-body d-flex flex-column p-4">
-                        <span class="badge bg-primary-subtle text-primary align-self-start mb-2">Aplikasi Desktop</span>
-                        <h5 class="fw-bold">Aplikasi Kasir & Stok Barang</h5>
-                        <p class="text-body-secondary small flex-grow-1">Aplikasi manajemen inventaris berbasis desktop yang terintegrasi dengan database relasional.</p>
-                        <button class="btn btn-sm btn-brand mt-3 btn-detail-proyek"
-                            data-bs-toggle="modal" data-bs-target="#projectModal"
-                            data-title="Aplikasi Kasir & Stok Barang"
-                            data-category-label="Aplikasi Desktop"
-                            data-tech="C# Windows Forms, MySQL / MariaDB"
-                            data-desc="Aplikasi desktop untuk mencatat transaksi penjualan harian, menghitung kembalian otomatis, dan memantau sisa stok barang secara real-time."
-                            data-link="">
-                            Detail Proyek
-                        </button>
+                <div class="bento-card h-100 p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="tech-chip">Aplikasi Desktop</span>
+                        <i class="bi bi-pc-display fs-4 text-info"></i>
                     </div>
+                    <h5 class="fw-bold">Aplikasi Kasir & Stok Barang</h5>
+                    <p class="text-body-secondary small flex-grow-1">Aplikasi manajemen inventaris berbasis desktop yang terintegrasi penuh dengan database relasional.</p>
+                    <button class="btn btn-sm btn-aurora mt-3 btn-detail-proyek"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Aplikasi Kasir & Stok Barang"
+                        data-category-label="Aplikasi Desktop"
+                        data-tech="C# Windows Forms, MySQL / MariaDB"
+                        data-desc="Aplikasi desktop untuk mencatat transaksi penjualan harian, menghitung kembalian otomatis, dan memantau sisa stok barang secara real-time."
+                        data-link="">
+                        <i class="bi bi-eye me-1"></i>Detail Proyek
+                    </button>
                 </div>
             </div>
         </div>
@@ -114,21 +118,21 @@
     <!-- Modal Pop-Up Detail Proyek -->
     <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4">
-                <div class="modal-header">
+            <div class="modal-content bento-card">
+                <div class="modal-header border-secondary-subtle">
                     <h5 class="modal-title fw-bold" id="modalProjectTitle">Judul Proyek</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="mb-2"><strong>Kategori:</strong> <span id="modalProjectCategory" class="text-brand"></span></p>
-                    <p class="mb-3"><strong>Teknologi:</strong> <span id="modalProjectTech" class="badge bg-secondary"></span></p>
+                    <p class="mb-2"><strong>Kategori:</strong> <span id="modalProjectCategory" class="text-info"></span></p>
+                    <p class="mb-3"><strong>Teknologi:</strong> <span id="modalProjectTech" class="tech-chip"></span></p>
                     <p id="modalProjectDesc" class="text-body-secondary mb-0"></p>
                 </div>
-                <div class="modal-footer">
-                    <a id="modalProjectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm">
+                <div class="modal-footer border-secondary-subtle">
+                    <a id="modalProjectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-aurora btn-sm">
                         <i class="bi bi-box-arrow-up-right me-1"></i>Lihat Demo
                     </a>
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Tutup</button>
                 </div>
             </div>
         </div>
@@ -136,7 +140,7 @@
 
     <footer class="py-4 text-center text-body-secondary">
         <div class="container">
-            <p class="mb-0 small">&copy; 2026 Lukman Hakim Ramadan. Dibuat dengan Bootstrap 5 & Custom JS.</p>
+            <p class="mb-0 small font-mono">&copy; 2026 Lukman Hakim Ramadan &bull; Built with Bootstrap 5 & Custom JS</p>
         </div>
     </footer>
 
